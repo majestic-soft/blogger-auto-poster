@@ -8,3 +8,4 @@ Automating Repetitive Back-Office Tickets Without Frustrating Enterprise Custome
 Technical SEO Mistakes That Keep B2B SaaS Websites From Ranking in US and UK Search
 How to Audit and Modernize a Legacy Web Application Without Disrupting Daily Operations
 Practical AI Workflow Automation for Operations Leaders: Where to Start in 2026
+Scaling Beyond 100k Concurrent Users: Architectural Bottlenecks in Modern Web Apps and How to Fix Them
