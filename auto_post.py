@@ -1,6 +1,7 @@
 import datetime
 import json
 import os
+import time
 import requests
 from google import genai
 from google.genai import types
@@ -115,15 +116,29 @@ def generate_post(topic):
       (no <html>, <body>, or <h1> tags)
     - "labels": Array of 3 to 5 relevant Blogger category tags
     """
-    response = client.models.generate_content(
-        model="gemini-3.8-flash",
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.75,
-        ),
-    )
-    return json.loads(response.text)
+
+    models_to_try = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+    last_error = None
+
+    for model_name in models_to_try:
+        for attempt in range(1, 3):
+            try:
+                print(f"Generating post with {model_name} (attempt {attempt})...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.75,
+                    ),
+                )
+                return json.loads(response.text)
+            except Exception as e:
+                last_error = e
+                print(f"Model {model_name} failed on attempt {attempt}: {e}")
+                time.sleep(5 * attempt)
+
+    raise RuntimeError(f"All models failed to generate post. Last error: {last_error}")
 
 
 def fetch_unsplash_image(query):
